@@ -40,21 +40,20 @@ def update_task_progress(student_id, task_key):
         completed
     )
 
-
 # --------------------------------------------------
 # PAGE CONFIGURATION
 # --------------------------------------------------
 
 st.set_page_config(
-    page_title="PrepWise AI",
+    page_title="LaunchIQ AI",
     page_icon="🎓",
     layout="wide"
 )
 
 
 # --------------------------------------------------
-# PREPWISE AI - CUSTOM UI DESIGN
-# --------------------------------------------------
+#  - CUSTOM UI DESIGN
+#LaunchIQ AI --------------------------------------------------
 
 st.markdown("""
 <style>
@@ -131,7 +130,7 @@ if "targeted_assessment_results" not in st.session_state:
 # SIDEBAR NAVIGATION
 # --------------------------------------------------
 
-st.sidebar.title("🎓 PrepWise AI")
+st.sidebar.title("🎓 LaunchIQ AI")
 st.sidebar.write("Your Career Growth Partner")
 
 page = st.sidebar.radio(
@@ -153,10 +152,10 @@ page = st.sidebar.radio(
 
 if page == "Dashboard":
 
-    st.title("Welcome to PrepWise AI 👋")
+    st.title("Welcome to LaunchIQ AI👋")
 
     st.write(
-        "Your personalized placement preparation platform."
+        "Intelligent Personalized Campus Placement Preparation Platform"
     )
 
     st.divider()
@@ -1714,5 +1713,5 @@ elif page == "Resume Analysis":
 st.divider()
 
 st.caption(
-    "PrepWise AI | Your Career Growth Partner"
+    "LaunchIQ AI | Your Career Growth Partner"
 )
