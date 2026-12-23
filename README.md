@@ -45,13 +45,13 @@ LaunchIQ AI is a web-based platform designed to help college students prepare fo
 1. Clone this repository:
 
    ```bash
-   git clone https://github.com/shreedhevi/PrepWise-AI.git
+   git clone https://github.com/shreedhevi/LaunchIQ-AI.git
    ```
 
 2. Open the project folder:
 
    ```bash
-   cd PrepWise-AI
+   cd LaunchIQ-AI
    ```
 
 3. Install the required packages:
