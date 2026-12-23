@@ -1,8 +1,8 @@
-# 🚀 PrepWise AI
+# 🚀 LaunchIQ AI
 
-### AI-Powered Personalized Campus Placement Preparation Platform
+### Intelligent Personalized Campus Placement Preparation Platform
 
-PrepWise AI is a web-based platform designed to help college students prepare for campus placements through skill assessment, skill gap identification, personalized learning roadmaps, progress tracking, and resume analysis.
+LaunchIQ AI is a web-based platform designed to help college students prepare for campus placements through skill assessment, skill gap identification, personalized learning roadmaps, progress tracking, and resume analysis.
 
 ## 🎯 Key Features
 
@@ -72,5 +72,4 @@ To provide college students with a personalized and structured platform that hel
 
 ## 👩‍💻 Project
 
-**PrepWise AI – Personalized Campus Placement Preparation Platform**
-
+**LaunchIQ AI – Intelligent Personalized Campus Placement Preparation Platform**
