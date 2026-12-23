@@ -1049,13 +1049,17 @@ elif page == "Skill Analysis":
 # LEARNING ROADMAP
 # --------------------------------------------------
 
+# --------------------------------------------------
+# LEARNING ROADMAP
+# --------------------------------------------------
+
 elif page == "Learning Roadmap":
 
-    st.title("📚 Your Personalized Learning Roadmap")
+    st.title("Your Personalized Learning Roadmap")
 
     st.write(
-        "A learning journey designed around your career goal "
-        "and assessment performance."
+        "A structured learning journey designed around "
+        "your career goal and assessment performance."
     )
 
     profile = st.session_state.student_profile
@@ -1076,13 +1080,11 @@ elif page == "Learning Roadmap":
 
     else:
 
-        # Analyse the student's skills
         analysis = analyze_skill_gaps(
             results,
             profile["target_role"]
         )
 
-        # Generate the roadmap
         roadmap = generate_roadmap(
             profile["target_role"],
             analysis
@@ -1091,18 +1093,22 @@ elif page == "Learning Roadmap":
         st.divider()
 
         # CAREER GOAL
-        st.subheader("🎯 Your Career Goal")
 
-        st.success(
-            f"Target Role: {profile['target_role']}"
+        st.header("Your Career Goal")
+
+        st.markdown(
+            f"**Target Role:** {profile['target_role']}"
         )
 
         st.write(
-            "Your roadmap is prioritized using your "
-            "assessment performance."
+            "Your learning roadmap is prioritized based "
+            "on your assessment performance."
         )
 
+        st.divider()
+
         # ROADMAP SUMMARY
+
         high_priority = sum(
             1 for item in roadmap
             if item["priority"] == "High"
@@ -1119,88 +1125,101 @@ elif page == "Learning Roadmap":
         with col3:
             st.metric("Target Role", profile["target_role"])
 
-            st.divider()
+        st.divider()
 
-            st.header("🗺️ Your Complete Career Learning Journey")
+        # COMPLETE LEARNING JOURNEY
 
-            st.write(
-                "Follow each learning stage, practise the concepts, "
-                "complete projects and track your progress."
-            )
+        st.header("Your Complete Career Learning Journey")
+
+        st.write(
+            "Follow each learning stage, practise the concepts, "
+            "complete projects and monitor your progress."
+        )
 
         # DISPLAY PERSONALIZED ROADMAP
+
         for index, item in enumerate(roadmap):
 
-            st.subheader(
-                f"Stage {index + 1}: {item['category']}"
+            st.divider()
+
+            st.markdown(
+                f"## Stage {index + 1}: {item['category']}"
             )
 
             # PRIORITY DISPLAY
+
             priority = item.get("priority", "Core Learning")
 
             if priority == "High":
-                st.error("🔴 High Priority – Needs Improvement")
+                st.error("High Priority – Needs Improvement")
 
             elif priority == "Medium":
-                st.warning("🟠 Medium Priority – Needs Practice")
+                st.warning("Medium Priority – Needs Practice")
 
             elif priority == "Maintain":
-                st.success("🟢 Maintain and Strengthen")
+                st.success("Maintain and Strengthen")
 
             elif priority == "Advanced Practice":
-                st.success("⭐ Advanced Practice")
+                st.success("Advanced Practice")
 
             else:
-                st.info("📘 Core Learning – Not directly assessed")
+                st.info("Core Learning – Not directly assessed")
 
             # ASSESSMENT SCORE
+
             score = item.get("score")
             required = item.get("required", 70)
 
             if score is None:
-                st.write(
-                    f"Assessment Score: Not assessed | "
-                    f"Target: {required}%"
-                )
-            else:
-                st.write(
-                    f"Assessment Score: {score:.1f}% | "
-                    f"Target: {required}%"
+                st.markdown(
+                    f"**Assessment Score:** Not assessed "
+                    f"| **Target:** {required}%"
                 )
 
-            st.divider()
+            else:
+                st.markdown(
+                    f"**Assessment Score:** {score:.1f}% "
+                    f"| **Target:** {required}%"
+                )
 
             # DISPLAY EACH LEARNING PLAN
+
             for plan_index, plan in enumerate(item["learning_plan"]):
 
                 st.markdown(
-                    f"### 📖 {plan['topic']}"
+                    f"### {plan['topic']}"
                 )
 
-                # LEARNING LEVEL AND DURATION
+                # LEVEL AND DURATION
+
                 col1, col2 = st.columns(2)
 
                 with col1:
-                    st.write(
-                        f"**🎯 Level:** {plan.get('level', 'Not specified')}"
+                    st.markdown(
+                        f"**Learning Level**  \n"
+                        f"{plan.get('level', 'Not specified')}"
                     )
 
                 with col2:
-                    st.write(
-                        f"**⏳ Duration:** {plan.get('duration', 'Self-paced')}"
+                    st.markdown(
+                        f"**Estimated Duration**  \n"
+                        f"{plan.get('duration', 'Self-paced')}"
                     )
 
-                # SUBTOPICS
+                # CONCEPTS
+
                 subtopics = plan.get("subtopics", [])
 
                 if subtopics:
-                    st.markdown("**📚 Concepts to Learn**")
+
+                    st.markdown("#### Concepts to Learn")
 
                     for subtopic in subtopics:
                         st.markdown(f"- {subtopic}")
 
                 # LEARNING TASKS
-                st.markdown("**📝 Learning Tasks**")
+
+                st.markdown("#### Learning Tasks")
 
                 completed_task_keys = get_completed_tasks(
                     profile["id"]
@@ -1224,6 +1243,7 @@ elif page == "Learning Roadmap":
                     )
 
                 # TOPIC PROGRESS
+
                 total_tasks = len(tasks)
 
                 completed_count = sum(
@@ -1240,53 +1260,63 @@ elif page == "Learning Roadmap":
                     if total_tasks > 0 else 0
                 )
 
-                st.write(
-                    f"**Completed: {completed_count}/{total_tasks} tasks**"
+                st.markdown(
+                    f"**Task Completion:** "
+                    f"{completed_count} of {total_tasks}"
                 )
 
                 st.progress(completion_percentage / 100)
 
-                st.write(
-                    f"**Progress: {completion_percentage:.1f}%**"
+                st.caption(
+                    f"{completion_percentage:.1f}% completed"
                 )
 
                 # HANDS-ON PRACTICE
+
                 practice_tasks = plan.get("practice", [])
 
                 if practice_tasks:
-                    st.markdown("**💻 Hands-on Practice**")
+
+                    st.markdown("#### Hands-on Practice")
 
                     for practice_task in practice_tasks:
                         st.markdown(f"- {practice_task}")
 
                 # TOPIC ASSESSMENT
+
                 assessments = plan.get("assessment", [])
 
                 if assessments:
-                    st.markdown("**🧠 Topic Assessment**")
+
+                    st.markdown("#### Topic Assessment")
 
                     for assessment in assessments:
                         st.markdown(f"- {assessment}")
 
                 # RECOMMENDED RESOURCE
-                st.markdown(
-                    f"**📚 Recommended Resource:** "
-                    f"{plan.get('resource', 'Not specified')}"
+
+                st.markdown("#### Recommended Resource")
+
+                st.write(
+                    plan.get("resource", "Not specified")
                 )
 
-                # MINI PROJECT
-                st.markdown(
-                    f"**🛠️ Practical Project:** "
-                    f"{plan.get('project', 'Not specified')}"
+                # PRACTICAL PROJECT
+
+                st.markdown("#### Practical Project")
+
+                st.write(
+                    plan.get("project", "Not specified")
                 )
 
                 st.divider()
 
         st.info(
-            "💡 Complete the learning tasks, practise the concepts "
+            "Complete the learning tasks, practise the concepts "
             "and build the recommended projects to strengthen "
             "your career skills."
         )
+
 elif page == "Progress Tracker":
     st.title("📈 Your Preparation Progress")
 
